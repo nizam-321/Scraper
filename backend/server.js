@@ -2,15 +2,22 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
+const { scrapeHackerNews } = require('./controllers/scraperController');
 
 // Connect to Database
-connectDB();
+connectDB().then(() => {
+  // Run scraper on server start
+  scrapeHackerNews();
+});
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Routes
+app.use('/api/scrape', require('./routes/scrapeRoutes'));
 
 // Basic Route
 app.get('/', (req, res) => {
