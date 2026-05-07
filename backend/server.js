@@ -19,6 +19,7 @@ app.use(express.json());
 // Routes
 app.use('/api/scrape', require('./routes/scrapeRoutes'));
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/stories', require('./routes/storyRoutes'));
 
 // Basic Route
 app.get('/', (req, res) => {
