@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Home from './pages/Home';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -56,9 +57,9 @@ function App() {
       <Router>
         <div className="min-h-screen bg-gray-50">
           <Navbar />
-          <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+          <main className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
             <Routes>
-              <Route path="/" element={<div className="text-center py-20 text-gray-500">Welcome to Hacker News Scraper</div>} />
+              <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/bookmarks" element={<div className="text-center py-20 text-gray-500">Bookmarks Page (Coming Soon)</div>} />
