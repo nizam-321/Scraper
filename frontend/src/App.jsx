@@ -4,6 +4,8 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Home from './pages/Home';
+import Bookmarks from './pages/Bookmarks';
+import ProtectedRoute from './components/ProtectedRoute';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -62,7 +64,14 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
-              <Route path="/bookmarks" element={<div className="text-center py-20 text-gray-500">Bookmarks Page (Coming Soon)</div>} />
+              <Route 
+                path="/bookmarks" 
+                element={
+                  <ProtectedRoute>
+                    <Bookmarks />
+                  </ProtectedRoute>
+                } 
+              />
             </Routes>
           </main>
         </div>
