@@ -92,6 +92,22 @@ npm run dev
 
 The frontend will be available at `http://localhost:5173` and the backend at `http://localhost:5000`.
 
+## Deployment
+
+### 1. Production Build
+The project is configured to be easily deployed on platforms like **Render**, **Railway**, or **Heroku**.
+
+- The backend serves the frontend build from the `frontend/dist` folder.
+- Root `package.json` contains the necessary scripts for building and starting the entire app.
+
+### 2. Deployment Steps (Render/Railway)
+1. Connect your GitHub repository.
+2. Set the build command: `npm run build`
+3. Set the start command: `npm start`
+4. Add environment variables in the platform's dashboard (same as in `.env`).
+5. Ensure `NODE_ENV` is set to `production`.
+6. Set `VITE_API_URL` to your backend URL (e.g., `https://your-app.onrender.com/api`).
+
 ## API Endpoints
 
 - `POST /api/auth/register` - Register a new user

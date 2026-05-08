@@ -73,7 +73,7 @@ const Register = () => {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-orange-600 text-white font-bold py-2 px-4 rounded-md hover:bg-orange-700 transition duration-200 disabled:opacity-50"
+          className="w-full bg-orange-600 text-white py-2 px-4 rounded-md hover:bg-orange-700 transition duration-200 disabled:opacity-50"
         >
           {isLoading ? 'Creating account...' : 'Register'}
         </button>

@@ -2,9 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { scrapeHackerNews } = require('../controllers/scraperController');
 
-// @desc    Trigger manual scrape
-// @route   POST /api/scrape
-// @access  Public
 router.post('/', async (req, res) => {
   try {
     const stories = await scrapeHackerNews();

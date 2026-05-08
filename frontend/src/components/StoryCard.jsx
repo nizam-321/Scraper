@@ -25,7 +25,7 @@ const StoryCard = ({ story, isBookmarked, onBookmarkToggle }) => {
         hour12: true
       }).format(date);
 
-      // Replace space with non-breaking space to keep time parts together
+      
       const timeWithNoBreak = formattedTime.replace(/\s/g, '\u00A0');
       
       return `${formattedDate}, ${timeWithNoBreak}`;
@@ -37,7 +37,7 @@ const StoryCard = ({ story, isBookmarked, onBookmarkToggle }) => {
   const handleBookmark = async () => {
     if (!user) {
       toast.error('Please login to bookmark stories', {
-        id: 'auth-error', // Unique ID prevents multiple toasts
+        id: 'auth-error',
         duration: 3000,
         icon: '🔒',
       });

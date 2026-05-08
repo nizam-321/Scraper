@@ -1,12 +1,8 @@
 const Story = require('../models/Story');
 const User = require('../models/User');
 
-// @desc    Get all stories
-// @route   GET /api/stories
-// @access  Public
 exports.getStories = async (req, res) => {
   try {
-    // Bonus: Implementation of basic pagination if needed, but for now fetching all sorted by points desc
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 10;
     const skip = (page - 1) * limit;
@@ -34,9 +30,6 @@ exports.getStories = async (req, res) => {
   }
 };
 
-// @desc    Get single story
-// @route   GET /api/stories/:id
-// @access  Public
 exports.getStory = async (req, res) => {
   try {
     const story = await Story.findById(req.params.id);
@@ -51,9 +44,6 @@ exports.getStory = async (req, res) => {
   }
 };
 
-// @desc    Toggle bookmark for story
-// @route   POST /api/stories/:id/bookmark
-// @access  Private
 exports.toggleBookmark = async (req, res) => {
   try {
     const storyId = req.params.id;
@@ -78,9 +68,6 @@ exports.toggleBookmark = async (req, res) => {
   }
 };
 
-// @desc    Get user bookmarks
-// @route   GET /api/stories/bookmarks
-// @access  Private
 exports.getBookmarks = async (req, res) => {
   try {
     const user = await User.findById(req.user.id).populate({

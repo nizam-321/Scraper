@@ -39,7 +39,7 @@ const Home = () => {
     try {
       setIsScraping(true);
       await api.post('/scrape');
-      setPage(1); // Reset to first page after fresh scrape
+      setPage(1);
       await fetchData(1);
     } catch (error) {
       console.error('Scraping failed:', error);
@@ -92,7 +92,6 @@ const Home = () => {
         ))}
       </div>
 
-      {/* Pagination Controls */}
       {stories.length > 0 && (
         <div className="flex justify-center items-center gap-4 py-8">
           <button

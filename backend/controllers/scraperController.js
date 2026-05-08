@@ -30,7 +30,6 @@ const scrapeHackerNews = async () => {
       });
     });
 
-    // Save or Update stories in MongoDB
     for (const storyData of stories) {
       await Story.findOneAndUpdate(
         { hnId: storyData.hnId },

@@ -28,7 +28,6 @@ const Navbar = () => {
             Hacker News Scraper
           </Link>
 
-          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
             {navLinks.map((link) => (
               <Link
@@ -64,7 +63,6 @@ const Navbar = () => {
             )}
           </nav>
 
-          {/* Mobile menu button */}
           <div className="md:hidden flex items-center">
             <button
               onClick={toggleMenu}
@@ -76,7 +74,6 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation - Professional Slide-down Style */}
       <div 
         className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out bg-white border-b border-gray-100 ${
           isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
@@ -144,13 +141,11 @@ function App() {
             position="top-center" 
             reverseOrder={false}
             toastOptions={{
-              // Only allow one toast at a time
               duration: 3000,
             }}
             containerStyle={{
               top: 20,
             }}
-            // This ensures only the most recent toast is shown
             limit={1}
           />
           <Navbar />
