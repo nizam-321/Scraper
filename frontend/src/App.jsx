@@ -24,7 +24,7 @@ const Navbar = () => {
     <header className="bg-white shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link to="/" className="text-xl font-bold text-orange-600 flex-shrink-0">
+          <Link to="/" className="text-2xl font-semibold text-orange-600 flex-shrink-0">
             Hacker News Scraper
           </Link>
 
@@ -41,7 +41,7 @@ const Navbar = () => {
             ))}
             {user ? (
               <div className="flex items-center space-x-4 border-l pl-4 border-gray-200">
-                <span className="text-gray-800 font-semibold">{user.username}</span>
+                <span className="text-gray-800">{user.username}</span>
                 <button
                   onClick={logout}
                   className="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-md text-sm font-medium hover:bg-gray-200 transition"
@@ -56,7 +56,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="bg-orange-600 text-white px-4 py-2 rounded-md font-medium hover:bg-orange-700 transition shadow-sm"
+                  className="bg-orange-600 text-white px-4 py-2 rounded-md  hover:bg-orange-700 transition shadow-sm"
                 >
                   Register
                 </Link>

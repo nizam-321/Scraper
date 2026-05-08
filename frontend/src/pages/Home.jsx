@@ -68,13 +68,13 @@ const Home = () => {
     <div className="space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">Top Stories</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Top Stories</h2>
           <p className="mt-1 text-gray-500 text-base sm:text-lg">Freshly scraped from Hacker News</p>
         </div>
         <button
           onClick={handleScrape}
           disabled={isScraping}
-          className="flex items-center justify-center gap-2 bg-orange-600 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-semibold hover:bg-orange-700 transition duration-200 disabled:opacity-50 shadow-sm text-sm sm:text-base w-full sm:w-auto"
+          className="flex items-center justify-center gap-2 bg-orange-600 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg  hover:bg-orange-700 transition duration-200 disabled:opacity-50 shadow-sm text-sm sm:text-base w-full sm:w-auto"
         >
           <RefreshCw size={18} className={isScraping ? 'animate-spin' : ''} />
           {isScraping ? 'Scraping...' : 'Refresh Feed'}

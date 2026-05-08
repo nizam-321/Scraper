@@ -1,4 +1,3 @@
-import React from 'react';
 import { Bookmark, ExternalLink, User, Clock, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
@@ -63,12 +62,12 @@ const StoryCard = ({ story, isBookmarked, onBookmarkToggle }) => {
   return (
     <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
       <div className="flex justify-between items-start mb-4">
-        <h3 className="text-xl font-bold text-gray-900 flex-1 leading-tight">
+        <h3 className="text-lg font-semibold text-gray-900 flex-1 leading-tight">
           <a 
             href={story.url} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="hover:text-orange-600 transition-colors flex items-center gap-2"
+            className="hover:text-orange-600  transition-colors flex items-center gap-2"
           >
             {story.title}
             <ExternalLink size={16} className="text-gray-400" />
