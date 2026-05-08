@@ -9,13 +9,16 @@ const Home = () => {
   const [bookmarks, setBookmarks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isScraping, setIsScraping] = useState(false);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const { user } = useAuth();
 
-  const fetchData = async () => {
+  const fetchData = async (currentPage = page) => {
     try {
       setLoading(true);
-      const { data: storiesData } = await api.get('/stories');
+      const { data: storiesData } = await api.get(`/stories?page=${currentPage}&limit=10`);
       setStories(storiesData.data);
+      setTotalPages(storiesData.pagination.totalPages);
 
       if (user) {
         const { data: bookmarksData } = await api.get('/stories/bookmarks');
@@ -29,14 +32,15 @@ const Home = () => {
   };
 
   useEffect(() => {
-    fetchData();
-  }, [user]);
+    fetchData(page);
+  }, [user, page]);
 
   const handleScrape = async () => {
     try {
       setIsScraping(true);
       await api.post('/scrape');
-      await fetchData();
+      setPage(1); // Reset to first page after fresh scrape
+      await fetchData(1);
     } catch (error) {
       console.error('Scraping failed:', error);
     } finally {
@@ -73,7 +77,7 @@ const Home = () => {
           className="flex items-center gap-2 bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition duration-200 disabled:opacity-50 shadow-sm"
         >
           <RefreshCw size={20} className={isScraping ? 'animate-spin' : ''} />
-          {isScraping ? 'Scraping...' : 'Refresh Feed'}
+          {isScraping ? 'Scraping...' : 'Refresh'}
         </button>
       </div>
 
@@ -87,6 +91,29 @@ const Home = () => {
           />
         ))}
       </div>
+
+      {/* Pagination Controls */}
+      {stories.length > 0 && (
+        <div className="flex justify-center items-center gap-4 py-8">
+          <button
+            onClick={() => setPage(prev => Math.max(prev - 1, 1))}
+            disabled={page === 1 || loading}
+            className="px-4 py-2 bg-white border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 transition-colors"
+          >
+            Previous
+          </button>
+          <span className="text-sm text-gray-600 font-medium">
+            Page {page} of {totalPages}
+          </span>
+          <button
+            onClick={() => setPage(prev => Math.min(prev + 1, totalPages))}
+            disabled={page === totalPages || loading}
+            className="px-4 py-2 bg-white border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 transition-colors"
+          >
+            Next
+          </button>
+        </div>
+      )}
 
       {stories.length === 0 && !loading && (
         <div className="text-center py-20 bg-white rounded-xl border border-dashed border-gray-300">
