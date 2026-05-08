@@ -6,6 +6,25 @@ import api from '../utils/api';
 const StoryCard = ({ story, isBookmarked, onBookmarkToggle }) => {
   const { user } = useAuth();
 
+  const formatTime = (timeStr) => {
+    try {
+      // timeStr might be "2026-05-06T15:44:13" or similar
+      const date = new Date(timeStr);
+      if (isNaN(date.getTime())) return timeStr; // Return original if invalid
+
+      return date.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+    } catch (e) {
+      return timeStr;
+    }
+  };
+
   const handleBookmark = async () => {
     if (!user) {
       alert('Please login to bookmark stories');
@@ -58,7 +77,7 @@ const StoryCard = ({ story, isBookmarked, onBookmarkToggle }) => {
         </div>
         <div className="flex items-center gap-1.5 md:ml-auto">
           <Clock size={16} />
-          <span>{story.postedAt}</span>
+          <span>{formatTime(story.postedAt)}</span>
         </div>
       </div>
     </div>
