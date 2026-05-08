@@ -35,7 +35,7 @@ const scrapeHackerNews = async () => {
       await Story.findOneAndUpdate(
         { hnId: storyData.hnId },
         storyData,
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: 'after' }
       );
     }
 

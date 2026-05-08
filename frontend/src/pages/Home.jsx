@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import api from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import StoryCard from '../components/StoryCard';
@@ -13,7 +13,7 @@ const Home = () => {
   const [totalPages, setTotalPages] = useState(1);
   const { user } = useAuth();
 
-  const fetchData = async (currentPage = page) => {
+  const fetchData = useCallback(async (currentPage = page) => {
     try {
       setLoading(true);
       const { data: storiesData } = await api.get(`/stories?page=${currentPage}&limit=10`);
@@ -29,11 +29,11 @@ const Home = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user, page]);
 
   useEffect(() => {
-    fetchData(page);
-  }, [user, page]);
+    fetchData();
+  }, [fetchData]);
 
   const handleScrape = async () => {
     try {

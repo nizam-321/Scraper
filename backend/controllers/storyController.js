@@ -57,25 +57,16 @@ exports.getStory = async (req, res) => {
 exports.toggleBookmark = async (req, res) => {
   try {
     const storyId = req.params.id;
-    const userId = req.user.id;
-
-    const story = await Story.findById(storyId);
-    if (!story) {
-      return res.status(404).json({ success: false, message: 'Story not found' });
-    }
+    const userId = req.user._id;
 
     const user = await User.findById(userId);
-    const isBookmarked = user.bookmarks.includes(storyId);
+    const isBookmarked = user.bookmarks.map(id => id.toString()).includes(storyId);
 
     if (isBookmarked) {
-      // Remove from bookmarks
-      user.bookmarks = user.bookmarks.filter(id => id.toString() !== storyId);
+      await User.findByIdAndUpdate(userId, { $pull: { bookmarks: storyId } });
     } else {
-      // Add to bookmarks
-      user.bookmarks.push(storyId);
+      await User.findByIdAndUpdate(userId, { $addToSet: { bookmarks: storyId } });
     }
-
-    await user.save();
 
     res.status(200).json({
       success: true,

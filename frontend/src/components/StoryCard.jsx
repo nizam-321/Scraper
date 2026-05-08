@@ -29,7 +29,7 @@ const StoryCard = ({ story, isBookmarked, onBookmarkToggle }) => {
       const timeWithNoBreak = formattedTime.replace(/\s/g, '\u00A0');
       
       return `${formattedDate}, ${timeWithNoBreak}`;
-    } catch (e) {
+    } catch {
       return timeStr;
     }
   };

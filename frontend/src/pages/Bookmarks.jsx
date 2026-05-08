@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import api from '../utils/api';
 import StoryCard from '../components/StoryCard';
 import { Bookmark } from 'lucide-react';
@@ -7,7 +7,7 @@ const Bookmarks = () => {
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchBookmarks = async () => {
+  const fetchBookmarks = useCallback(async () => {
     try {
       setLoading(true);
       const { data } = await api.get('/stories/bookmarks');
@@ -17,11 +17,11 @@ const Bookmarks = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchBookmarks();
-  }, []);
+  }, [fetchBookmarks]);
 
   const handleBookmarkToggle = (storyId, isBookmarked) => {
     if (!isBookmarked) {
@@ -40,7 +40,7 @@ const Bookmarks = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-3xl font-extrabold text-gray-900 flex items-center gap-3">
+        <h2 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
           <Bookmark size={32} className="text-orange-600" fill="currentColor" />
           Your Bookmarks
         </h2>
